@@ -1,63 +1,53 @@
-# Gaming Live Studio — Personal Edition
+# Gaming Live Studio — Native Android Foundation
 
-A mobile-first personal streaming dashboard starter project.
+Version 0.2.0 | Package `com.ojsamuel.gaminglivestudio`
 
-## Included in this package
+This is the native Android companion foundation for the existing Gaming Live Studio website. It implements Android MediaProjection screen capture and local MP4/H.264 video recording.
 
-- Responsive dark gaming dashboard
-- Capture Studio UI
-- Browser screen capture requests a 1920×1080 source at 30 FPS where supported using `getDisplayMedia()`
-- Local browser recording using `MediaRecorder`
-- Optional microphone capture
-- Preview, timer, recording list, download and delete
-- Settings for theme and recording bitrate preset
-- Facebook Live setup guidance and a link to Live Producer
-- Feature roadmap and technical limitations
+## Implemented
+- Native Kotlin Android application.
+- Explicit Android screen-capture consent flow.
+- MediaProjection foreground service and persistent stop notification.
+- MP4/H.264 screen recording.
+- Maximum 1920×1080 target without upscaling the source display.
+- 30 FPS target and adaptive bitrate by capture dimensions.
+- Cleanup when Android revokes screen capture.
+- No added watermark and no broad storage permission.
 
-## Important: what this build does and does not do
+## Not yet implemented
+- Microphone or internal/game audio capture and mixing.
+- Facebook, YouTube, TikTok or Twitch live broadcasting.
+- Upload/sync with the website.
+- Facecam, overlays, scenes, chat, alerts, analytics and replay buffer.
+- Public media-library indexing/export controls.
 
-This is **Stage 1 / web foundation plus a limited browser capture prototype**, updated with a 1080p capture target. It is not yet a complete cross-platform broadcast product.
+1080p is a maximum target, not a guarantee. Device display resolution and hardware encoder support determine the actual result. A 720p display cannot produce genuine 1080p detail. Some games/system surfaces block capture. Android's system consent prompt and recording indicator are mandatory.
 
-- Browser screen capture is only available in supported browsers and secure contexts (HTTPS or localhost).
-- A browser usually cannot capture another mobile app's gameplay in the background. Android needs a native MediaProjection companion app; iOS needs ReplayKit broadcast-extension work.
-- This build does **not** send a live stream to Facebook. Direct RTMPS broadcasting needs a native/desktop encoder and secure stream configuration. Never paste a Facebook stream key into this repository or client-side code.
-- The app requests a 1920×1080 capture source and uses a higher recording bitrate for the balanced/high presets. Actual resolution depends on the source, browser and device; the preview reports the dimensions the browser actually provides. Browser recordings are WebM where supported, not guaranteed MP4. They remain in page memory until downloaded; download important clips before closing the page.
-- System/game audio availability depends on browser, OS, source picker and device. Microphone capture requires permission.
-- No external analytics, account system, backend, cloud recording, chat integration or multi-platform relay is included yet.
+## Phone-friendly GitHub build
+1. Keep all existing website files.
+2. Extract this ZIP. It contains an `android-app` folder and a `.github` folder. Upload both into the root of your existing `gaming-live-studio` repository. Keep your existing website files; do not replace them.
+3. Commit the files.
+4. Open the repository's Actions tab and run **Build Android APK** (or wait for the upload-triggered run).
+5. Download the `gaming-live-studio-debug-apk` artifact from the completed workflow.
+6. Extract the artifact and install the APK on your Android phone.
 
-## Run it
+The workflow builds a debug APK. A release-signed APK and Play Store publishing require a signing key that must remain private and must never be committed to GitHub.
 
-### Quick local test
-Open `index.html` in a modern browser. Some capture APIs will not work from a `file://` URL.
+## Local build
+Requires JDK 17, Android SDK 36 and Gradle 8.13:
+`gradle assembleDebug`
 
-### Recommended GitHub Pages deployment
-1. Create a GitHub repository.
-2. Upload all files and folders from this package to the repository root.
-3. Commit the files to the `main` branch.
-4. In GitHub, open **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select branch `main`, folder `/ (root)`, then Save.
-7. Wait for GitHub Pages to publish the site, then open the HTTPS URL.
+APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-Capture permissions require HTTPS and a supported browser. GitHub Pages provides HTTPS.
-
-## Mobile workflow
-
-Use your Android browser to manage the repository and open the deployed dashboard. The web page itself cannot replace Android's system screen recorder or a native MediaProjection app. Native app builds require a cloud build pipeline or Android build environment and must be tested on real devices.
+## Roadmap
+1. Real-device compatibility tests, codec probing, rotation, storage monitoring and media-library integration.
+2. Microphone capture and internal playback capture where Android and source-app policy permit it.
+3. Audio mixer, A/V sync, thermal/battery/network health and adaptive profiles.
+4. H.264/AAC streaming pipeline, RTMP/RTMPS, reconnect and secure destination credentials.
+5. Facebook/YouTube/Twitch integrations; TikTok only where approved account/API access permits.
+6. Facecam, scenes, overlays, chat, alerts and replay buffer.
+7. Website account linking, media sync, analytics and device management.
+8. Windows/macOS capture and iOS ReplayKit companion.
 
 ## Security
-
-- No Facebook access token or stream key is requested or stored by this project.
-- Do not commit credentials, signing keys, API secrets or private configuration files.
-- A future broadcast backend must use authenticated, server-side secret storage and least-privilege access.
-- Ask permission before recording or broadcasting other people's content or voices.
-
-## Project structure
-
-- `index.html` — app shell and screens
-- `styles.css` — responsive visual system
-- `app.js` — navigation, browser capture and recording logic
-- `manifest.webmanifest` — installable web app metadata
-- `assets/icon.svg` — app icon
-- `FEATURE-CHECKLIST.md` — master blueprint audit
-- `ARCHITECTURE.md` — staged implementation architecture
+No passwords, stream keys or OAuth tokens are included. Never commit secrets to GitHub. Capture begins only after explicit Android system approval.
