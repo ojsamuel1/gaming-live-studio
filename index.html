@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="Gaming Live Studio — personal gameplay recording and livestream control centre.">
+  <title>Gaming Live Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Gaming Live Studio home">
+        <span class="brand-mark">GL</span>
+        <span><strong>GAMING LIVE</strong><small>STUDIO</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-view="studio"><span>◉</span> Capture Studio</button>
+        <button class="nav-item" data-view="recordings"><span>▣</span> Recordings</button>
+        <button class="nav-item" data-view="destinations"><span>⌁</span> Destinations</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="dot green"></span><div><b>Local-first workspace</b><small>Your recordings stay on your device unless you export them.</small></div></div>
+        <small class="version">PERSONAL EDITION · v0.1.0</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div><div class="eyebrow">PERSONAL BROADCAST CONTROL</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="status-pill"><i class="dot green"></i> Studio ready</span><span class="avatar">G</span></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome">
+          <div><div class="eyebrow purple-text">YOUR STREAMING COMMAND CENTRE</div><h2>Make every match<br><span>worth watching.</span></h2><p>Capture gameplay, check your setup and manage your broadcast workflow from one place.</p>
+            <button class="primary-btn" data-go="studio">Open Capture Studio <span>→</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="screen-art"><div class="screen-top"><i></i><i></i><i></i></div><div class="screen-lines"></div><div class="screen-play">▶</div><div class="screen-bottom"><span>GAME CAPTURE</span><span class="mini-live">READY</span></div></div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">OVERVIEW</div><h2>Studio at a glance</h2></div><span class="muted small" id="todayLabel"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon violet">◉</span><small>Capture status</small><strong id="captureStat">Not capturing</strong><span class="muted tiny">Browser capture session</span></article>
+          <article class="stat-card"><span class="stat-icon blue">▣</span><small>Saved recordings</small><strong id="recordingCount">0</strong><span class="muted tiny">This device · this browser</span></article>
+          <article class="stat-card"><span class="stat-icon green">◌</span><small>Microphone</small><strong id="micStat">Not connected</strong><span class="muted tiny">Permission requested when needed</span></article>
+          <article class="stat-card"><span class="stat-icon amber">⌁</span><small>Broadcast destination</small><strong>Not connected</strong><span class="muted tiny">Facebook setup required</span></article>
+        </div>
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-head"><div><div class="eyebrow">QUICK ACTIONS</div><h3>Start creating</h3></div><span class="panel-symbol">✦</span></div>
+            <div class="quick-list">
+              <button class="quick-action" data-go="studio"><span class="quick-icon">▣</span><span><b>Record gameplay</b><small>Capture a screen or app window where supported</small></span><span class="arrow">→</span></button>
+              <button class="quick-action" data-go="recordings"><span class="quick-icon">▷</span><span><b>View recordings</b><small>Review and download saved sessions</small></span><span class="arrow">→</span></button>
+              <button class="quick-action" data-go="destinations"><span class="quick-icon">⌁</span><span><b>Prepare Facebook Live</b><small>Review the secure broadcast setup</small></span><span class="arrow">→</span></button>
+            </div>
+          </article>
+          <article class="panel checklist-panel">
+            <div class="panel-head"><div><div class="eyebrow">BEFORE YOU GO LIVE</div><h3>Stream readiness</h3></div><span class="ready-count" id="readyCount">0/4</span></div>
+            <div class="readiness-list">
+              <div><i class="check-circle" id="checkSecure">•</i><span><b>Use a trusted connection</b><small>Prefer stable Wi-Fi or strong mobile data.</small></span></div>
+              <div><i class="check-circle">•</i><span><b>Check device battery</b><small>Plug in when possible; streaming uses power.</small></span></div>
+              <div><i class="check-circle">•</i><span><b>Test game and microphone audio</b><small>Make a short test recording first.</small></span></div>
+              <div><i class="check-circle">•</i><span><b>Confirm your destination</b><small>Check the correct Facebook Page in Live Producer.</small></span></div>
+            </div>
+          </article>
+        </div>
+        <div class="notice info"><b>Important platform note</b><p>This website provides browser-based capture where the browser supports it. Reliable whole-phone game capture, internal game audio and direct Facebook RTMPS broadcasting require native companion apps or a supported desktop encoder. Those are separate build stages—not functions a webpage can safely promise by itself.</p></div>
+      </section>
+
+      <section class="view" id="view-studio">
+        <div class="section-heading"><div><div class="eyebrow">CAPTURE WORKSPACE</div><h2>Capture Studio</h2><p class="muted">Browser capture is available on compatible browsers over HTTPS. Mobile browser support is limited.</p></div><span class="status-pill"><i class="dot green"></i> Local recording</span></div>
+        <div class="studio-grid">
+          <article class="panel preview-panel">
+            <div class="panel-head"><div><div class="eyebrow">LIVE PREVIEW</div><h3>Capture preview</h3></div><span class="preview-state" id="previewState">NO SOURCE</span></div>
+            <div class="preview-wrap" id="previewWrap"><video id="preview" autoplay muted playsinline></video><div class="preview-placeholder" id="previewPlaceholder"><div class="placeholder-icon">▣</div><b>Your gameplay preview appears here</b><small>Start screen capture to preview a shared screen or window.</small></div></div>
+            <div class="preview-footer"><span id="captureTimer">00:00:00</span><span id="captureResolution">No source selected</span></div>
+          </article>
+          <article class="panel controls-panel">
+            <div class="panel-head"><div><div class="eyebrow">SESSION CONTROLS</div><h3>Recording controls</h3></div></div>
+            <label class="field-label" for="qualitySelect">Recording quality</label>
+            <select id="qualitySelect" class="field"><option value="balanced">Balanced · 720p target where available</option><option value="high">High · browser/device maximum</option><option value="data">Data saver · lower bitrate</option></select>
+            <label class="toggle-row"><span><b>Include microphone</b><small>Requests microphone access when capture starts.</small></span><input type="checkbox" id="micToggle"></label>
+            <label class="toggle-row"><span><b>Include system audio</b><small>Only if the browser and selected source offer it.</small></span><input type="checkbox" id="systemAudioToggle" checked></label>
+            <div class="control-buttons"><button class="primary-btn full" id="startCapture">Start screen capture</button><button class="secondary-btn full" id="startRecord" disabled>● Start recording</button><button class="danger-btn full" id="stopAll" disabled>Stop session</button></div>
+            <p class="fine-print">Your browser will show its own screen-sharing picker. Choose the tab, window or screen you want to share. Never share passwords or private notifications.</p>
+          </article>
+        </div>
+        <div class="notice warning"><b>Android and iPhone limitation</b><p>Mobile browsers generally cannot capture another app's full gameplay while running in the background. Use the future native companion app for Android MediaProjection or iOS ReplayKit capture. This web studio does not pretend to replace those native capabilities.</p></div>
+      </section>
+
+      <section class="view" id="view-recordings">
+        <div class="section-heading"><div><div class="eyebrow">YOUR MEDIA</div><h2>Recordings</h2><p class="muted">Recordings are held in this browser session until downloaded. Download important videos before closing the page.</p></div><button class="secondary-btn" id="clearRecordings">Clear list</button></div>
+        <div class="panel">
+          <div class="empty-state" id="emptyRecordings"><div class="placeholder-icon">▤</div><h3>No recordings yet</h3><p>Start a capture session, record a clip and it will appear here.</p><button class="primary-btn" data-go="studio">Open Capture Studio</button></div>
+          <div class="recording-list" id="recordingList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-destinations">
+        <div class="section-heading"><div><div class="eyebrow">BROADCAST OUTPUT</div><h2>Destinations</h2><p class="muted">Prepare your platform settings without exposing your stream credentials.</p></div></div>
+        <article class="destination-card panel">
+          <div class="destination-brand"><div class="facebook-mark">f</div><div><h3>Facebook Live</h3><p class="muted">Primary destination</p></div><span class="status-pill pending">Setup required</span></div>
+          <div class="notice warning"><b>Direct broadcasting is not enabled in this web build.</b><p>Facebook Live Producer can provide a stream key for compatible encoders. A secure native/desktop broadcaster and backend credential handling must be implemented and tested before this dashboard can send a live stream. Do not paste your stream key into this page or publish it in GitHub.</p></div>
+          <ol class="steps"><li>Open Facebook Live Producer and select the Page you manage.</li><li>Choose streaming software / encoder setup if offered.</li><li>Keep the stream key private. Do not send it in chat or commit it to GitHub.</li><li>Our later native broadcaster will securely accept the destination configuration.</li></ol>
+          <a class="text-link" href="https://www.facebook.com/live/producer/" target="_blank" rel="noopener noreferrer">Open Facebook Live Producer ↗</a>
+        </article>
+        <div class="destination-grid"><article class="panel destination-mini"><b>YouTube Live</b><span class="muted small">Planned integration</span></article><article class="panel destination-mini"><b>TikTok LIVE</b><span class="muted small">Availability and access vary by account</span></article><article class="panel destination-mini"><b>Twitch</b><span class="muted small">Planned integration</span></article></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-heading"><div><div class="eyebrow">PREFERENCES</div><h2>Settings</h2><p class="muted">Settings for this browser and device.</p></div></div>
+        <div class="panel settings-panel">
+          <div class="setting-row"><span><b>Studio appearance</b><small>Choose the interface theme.</small></span><select class="field compact" id="themeSelect"><option value="dark">Dark (default)</option><option value="light">Light</option></select></div>
+          <div class="setting-row"><span><b>Default recording quality</b><small>Used when opening Capture Studio.</small></span><select class="field compact" id="defaultQuality"><option value="balanced">Balanced</option><option value="high">High</option><option value="data">Data saver</option></select></div>
+          <div class="setting-row"><span><b>Privacy</b><small>No account or stream key is collected by this starter website.</small></span><span class="status-pill"><i class="dot green"></i> Local-first</span></div>
+          <div class="setting-row"><span><b>Browser support</b><small id="supportText">Checking capture and recording support…</small></span><span class="status-pill" id="supportBadge">Checking</span></div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>GAMING LIVE STUDIO</span><span>Personal Edition · Built for responsible streaming</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
