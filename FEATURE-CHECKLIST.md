@@ -9,7 +9,7 @@ Status meanings:
 | # | Master feature area | Status | Audit notes |
 |---|---|---|---|
 | 1 | Streaming dashboard | Included | Overview, capture status, recording count, mic status, quick actions, readiness checklist |
-| 2 | Advanced screen recording | Prototype | Browser `getDisplayMedia` + `MediaRecorder`, optional mic, preview, timer, download; not mobile app capture, no guaranteed MP4 or recovery |
+| 2 | Advanced screen recording | Prototype | Browser `getDisplayMedia` requests 1920×1080 at 30 FPS where supported + `MediaRecorder`, optional mic, preview, timer, download; actual source resolution is device/browser-dependent; not mobile app capture, no guaranteed MP4 or recovery |
 | 3 | Facebook Live | Planned | Secure Live Producer setup guidance only; no direct broadcast yet |
 | 4 | Multi-platform streaming | Planned | YouTube, TikTok and Twitch require separate supported integrations and access |
 | 5 | Audio studio | Prototype | Optional microphone and browser-provided display audio; no mixer/noise suppression/independent routing |

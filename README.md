@@ -6,7 +6,7 @@ A mobile-first personal streaming dashboard starter project.
 
 - Responsive dark gaming dashboard
 - Capture Studio UI
-- Browser screen capture using `getDisplayMedia()` where supported
+- Browser screen capture requests a 1920×1080 source at 30 FPS where supported using `getDisplayMedia()`
 - Local browser recording using `MediaRecorder`
 - Optional microphone capture
 - Preview, timer, recording list, download and delete
@@ -16,12 +16,12 @@ A mobile-first personal streaming dashboard starter project.
 
 ## Important: what this build does and does not do
 
-This is **Stage 1 / web foundation plus a limited browser capture prototype**. It is not yet a complete cross-platform broadcast product.
+This is **Stage 1 / web foundation plus a limited browser capture prototype**, updated with a 1080p capture target. It is not yet a complete cross-platform broadcast product.
 
 - Browser screen capture is only available in supported browsers and secure contexts (HTTPS or localhost).
 - A browser usually cannot capture another mobile app's gameplay in the background. Android needs a native MediaProjection companion app; iOS needs ReplayKit broadcast-extension work.
 - This build does **not** send a live stream to Facebook. Direct RTMPS broadcasting needs a native/desktop encoder and secure stream configuration. Never paste a Facebook stream key into this repository or client-side code.
-- Browser recordings are WebM where supported, not guaranteed MP4. They remain in page memory until downloaded; download important clips before closing the page.
+- The app requests a 1920×1080 capture source and uses a higher recording bitrate for the balanced/high presets. Actual resolution depends on the source, browser and device; the preview reports the dimensions the browser actually provides. Browser recordings are WebM where supported, not guaranteed MP4. They remain in page memory until downloaded; download important clips before closing the page.
 - System/game audio availability depends on browser, OS, source picker and device. Microphone capture requires permission.
 - No external analytics, account system, backend, cloud recording, chat integration or multi-platform relay is included yet.
 

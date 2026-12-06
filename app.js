@@ -40,12 +40,12 @@
     if (!isSecure) { toast("Screen capture requires a secure HTTPS connection."); return; }
     try {
       const includeAudio = $("systemAudioToggle").checked;
-      state.stream = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:60}},audio:includeAudio});
+      state.stream = await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:includeAudio});
       $("preview").srcObject = state.stream; $("preview").style.display = "block"; $("previewPlaceholder").style.display = "none";
       $("previewState").textContent = "SOURCE CONNECTED";
       const track = state.stream.getVideoTracks()[0];
       const settings = track && track.getSettings ? track.getSettings() : {};
-      $("captureResolution").textContent = settings.width && settings.height ? `${settings.width} × ${settings.height}` : "Screen source connected";
+      $("captureResolution").textContent = settings.width && settings.height ? `${settings.width} × ${settings.height}${settings.width >= 1920 && settings.height >= 1080 ? " · 1080p source" : " · source-limited"}` : "Screen source connected · 1080p requested";
       $("startCapture").disabled = true; $("startRecord").disabled = false; $("stopAll").disabled = false;
       track.addEventListener("ended", stopSession);
       updateStats(); toast("Screen source connected. Start recording when ready.");
@@ -64,7 +64,7 @@
       const combined = new MediaStream(tracks);
       const mimeType = selectedMime();
       const quality = $("qualitySelect").value;
-      const bits = quality === "high" ? 6000000 : quality === "data" ? 1200000 : 3000000;
+      const bits = quality === "high" ? 8000000 : quality === "data" ? 1800000 : 6000000;
       state.chunks = [];
       state.recorder = new MediaRecorder(combined, { ...(mimeType ? {mimeType} : {}), videoBitsPerSecond:bits });
       state.recorder.ondataavailable = e => { if (e.data && e.data.size) state.chunks.push(e.data); };

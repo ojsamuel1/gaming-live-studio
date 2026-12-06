@@ -75,7 +75,7 @@
       </section>
 
       <section class="view" id="view-studio">
-        <div class="section-heading"><div><div class="eyebrow">CAPTURE WORKSPACE</div><h2>Capture Studio</h2><p class="muted">Browser capture is available on compatible browsers over HTTPS. Mobile browser support is limited.</p></div><span class="status-pill"><i class="dot green"></i> Local recording</span></div>
+        <div class="section-heading"><div><div class="eyebrow">CAPTURE WORKSPACE</div><h2>Capture Studio</h2><p class="muted">1080p is the target capture quality where the selected screen source, browser and device support it. Mobile browser support is limited.</p></div><span class="status-pill"><i class="dot green"></i> Local recording</span></div>
         <div class="studio-grid">
           <article class="panel preview-panel">
             <div class="panel-head"><div><div class="eyebrow">LIVE PREVIEW</div><h3>Capture preview</h3></div><span class="preview-state" id="previewState">NO SOURCE</span></div>
@@ -84,8 +84,8 @@
           </article>
           <article class="panel controls-panel">
             <div class="panel-head"><div><div class="eyebrow">SESSION CONTROLS</div><h3>Recording controls</h3></div></div>
-            <label class="field-label" for="qualitySelect">Recording quality</label>
-            <select id="qualitySelect" class="field"><option value="balanced">Balanced · 720p target where available</option><option value="high">High · browser/device maximum</option><option value="data">Data saver · lower bitrate</option></select>
+            <label class="field-label" for="qualitySelect">Capture / recording quality</label>
+            <select id="qualitySelect" class="field"><option value="balanced">Balanced · 1080p target at 30 FPS where supported</option><option value="high">High · 1080p target up to 60 FPS where supported</option><option value="data">Data saver · lower bitrate (resolution may reduce)</option></select>
             <label class="toggle-row"><span><b>Include microphone</b><small>Requests microphone access when capture starts.</small></span><input type="checkbox" id="micToggle"></label>
             <label class="toggle-row"><span><b>Include system audio</b><small>Only if the browser and selected source offer it.</small></span><input type="checkbox" id="systemAudioToggle" checked></label>
             <div class="control-buttons"><button class="primary-btn full" id="startCapture">Start screen capture</button><button class="secondary-btn full" id="startRecord" disabled>● Start recording</button><button class="danger-btn full" id="stopAll" disabled>Stop session</button></div>
